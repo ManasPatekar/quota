@@ -1,0 +1,77 @@
+{
+  "name": "antigravity-credit-optimizer",
+  "displayName": "Antigravity Credit Optimizer",
+  "description": "Maximize free-tier Antigravity credits by intelligently routing tasks",
+  "version": "0.1.0",
+  "publisher": "antigravity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/antigravity/credit-optimizer"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravity-credit-optimizer.authenticate",
+        "title": "Antigravity: Authenticate"
+      },
+      {
+        "command": "antigravity-credit-optimizer.showQuota",
+        "title": "Antigravity: Show Quota"
+      },
+      {
+        "command": "antigravity-credit-optimizer.optimizeTask",
+        "title": "Antigravity: Optimize Current Task"
+      },
+      {
+        "command": "antigravity-credit-optimizer.decomposeTask",
+        "title": "Antigravity: Decompose Task & Estimate"
+      },
+      {
+        "command": "antigravity-credit-optimizer.showDashboard",
+        "title": "Antigravity: Show Usage Dashboard"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Antigravity Credit Optimizer",
+      "properties": {
+        "antigravity-credit-optimizer.autoSwitchEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically switch the model in active chat session based on recommendation"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "test": "mocha -r ts-node/register \"src/test/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.7.1",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5",
+    "ts-loader": "^9.4.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.1.6",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  }
+}
